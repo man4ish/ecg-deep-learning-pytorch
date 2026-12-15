@@ -347,7 +347,7 @@ for epoch in range(EPOCHS):
 
 # 9. Save trained CNN
 
-torch.save(model.state_dict(), "results/ecg_cnn_weights.pt")
+torch.save(model.state_dict(), "models/ecg_cnn_weights.pt")
 
 print("\nModel saved: results/ecg_cnn_weights.pt")
 

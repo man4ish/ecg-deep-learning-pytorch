@@ -30,6 +30,7 @@ The CNN consists of:
 - Matplotlib
 - Scikit-learn
 
+## Installation
 
 Install dependencies:
 
@@ -45,4 +46,8 @@ python ecg_cnn_classification.py
 
 ## Dataset
 
-This project uses synthetically generated 12-lead ECG signals for demonstration and experimentation.
+The current implementation uses synthetically generated 12-lead ECG signals for demonstration and experimentation.
+
+**Planned real-data implementation:** The project will be extended using the [PTB-XL ECG Dataset](https://physionet.org/content/ptb-xl/1.0.3/), a publicly available dataset containing real 12-lead ECG recordings and diagnostic annotations.
+
+The PTB-XL dataset must be downloaded separately from PhysioNet before running the real-data implementation. Dataset loading, preprocessing, and classification using real ECG recordings will be added in a future update.
