@@ -17,9 +17,7 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-# =====================================================
 # 1. Configuration
-# =====================================================
 
 torch.manual_seed(42)
 np.random.seed(42)
@@ -44,9 +42,7 @@ if torch.cuda.is_available():
     print("GPU:", torch.cuda.get_device_name(0))
 
 
-# =====================================================
 # 2. Generate synthetic ECG data
-# =====================================================
 
 def generate_ecg(n_samples=600):
 
@@ -113,9 +109,8 @@ for label, name in CLASS_NAMES.items():
     print(f"{label}: {name}")
 
 
-# =====================================================
+
 # 3. Stratified training and validation split
-# =====================================================
 
 indices = np.arange(N)
 
@@ -159,9 +154,8 @@ print("Training batches per epoch:", len(train_loader))
 print("Validation batches:", len(val_loader))
 
 
-# =====================================================
+
 # 4. Define ECG CNN
-# =====================================================
 
 class ECGNet(nn.Module):
 
@@ -229,9 +223,8 @@ print(
 )
 
 
-# =====================================================
+
 # 5. Inspect tensor dimensions
-# =====================================================
 
 print("\nTENSOR DIMENSION MATRIX")
 
@@ -258,9 +251,8 @@ with torch.no_grad():
     print("Classifier:", sample.shape)
 
 
-# =====================================================
+
 # 6. Loss function and optimizer
-# =====================================================
 
 loss_fn = nn.CrossEntropyLoss()
 
@@ -270,9 +262,8 @@ optimizer = torch.optim.Adam(
 )
 
 
-# =====================================================
+
 # 7. CNN training loop
-# =====================================================
 
 print("\nSTARTING CNN TRAINING")
 
@@ -316,9 +307,7 @@ for epoch in range(EPOCHS):
     train_accuracy = train_correct / train_total
 
 
-    # =================================================
     # 8. Validation after each epoch
-    # =================================================
 
     model.eval()
 
@@ -356,18 +345,14 @@ for epoch in range(EPOCHS):
     )
 
 
-# =====================================================
 # 9. Save trained CNN
-# =====================================================
 
-torch.save(model.state_dict(), "ecg_cnn_weights.pt")
+torch.save(model.state_dict(), "results/ecg_cnn_weights.pt")
 
-print("\nModel saved: ecg_cnn_weights.pt")
+print("\nModel saved: results/ecg_cnn_weights.pt")
 
 
-# =====================================================
 # 10. Evaluate classification on validation data
-# =====================================================
 
 print("\nFINAL CLASSIFICATION EVALUATION")
 
@@ -401,9 +386,7 @@ y_pred = np.array(all_predictions)
 y_prob = np.array(all_probabilities)
 
 
-# =====================================================
 # 11. Classification metrics
-# =====================================================
 
 accuracy = accuracy_score(y_true, y_pred)
 
@@ -438,9 +421,7 @@ print(
 )
 
 
-# =====================================================
 # 12. Confusion matrix and ROC curve
-# =====================================================
 
 cm = confusion_matrix(
     y_true,
@@ -505,13 +486,11 @@ axes[1].legend()
 axes[1].grid(alpha=0.3)
 
 plt.tight_layout()
-plt.savefig("ecg_cnn_evaluation.png", dpi=150)
+plt.savefig("results/ecg_cnn_evaluation.png", dpi=150)
 plt.show()
 
 
-# =====================================================
 # 13. Visualize ECG signal and CNN feature map
-# =====================================================
 
 sample_ecg = X[0]
 
@@ -558,13 +537,11 @@ axes[2].set_xlabel("Time (seconds)")
 axes[2].set_ylabel("Feature activation")
 
 plt.tight_layout()
-plt.savefig("ecg_cnn_visualization.png", dpi=150)
+plt.savefig("results/ecg_cnn_visualization.png", dpi=150)
 plt.show()
 
 
-# =====================================================
 # 14. Predict one ECG recording
-# =====================================================
 
 with torch.no_grad():
 
